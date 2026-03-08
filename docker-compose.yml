@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  # ── MongoDB ──────────────────────────────────────────────────────────────
+  mongodb:
+    image: mongo:7
+    container_name: semantic-search-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - semantic-net
+
+  # ── AI / NLP Service (Python FastAPI) ────────────────────────────────────
+  ai-service:
+    build: ./ai-service
+    container_name: semantic-search-ai
+    ports:
+      - "8000:8000"
+    networks:
+      - semantic-net
+    restart: unless-stopped
+
+  # ── Backend API (Node.js + Express) ──────────────────────────────────────
+  backend:
+    build: ./backend
+    container_name: semantic-search-backend
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - MONGODB_URI=mongodb://mongodb:27017/semantic_search
+      - AI_SERVICE_URL=http://ai-service:8000
+    depends_on:
+      - mongodb
+      - ai-service
+    networks:
+      - semantic-net
+    restart: unless-stopped
+
+  # ── Frontend (React) ────────────────────────────────────────────────────
+  frontend:
+    build: ./frontend
+    container_name: semantic-search-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - semantic-net
+
+volumes:
+  mongo_data:
+
+
+networks:
+  semantic-net:
+    driver: bridge
