@@ -1,4 +1,4 @@
-# 🔍 Semantic Search Engine for MongoDB Documents
+#  Semantic Search Engine for MongoDB Documents
 
 > **AI-powered natural language search** — type meaning, not keywords.
 
@@ -6,7 +6,7 @@ Built with **React** · **Node.js / Express** · **Python FastAPI** · **MongoDB
 
 ---
 
-## ✨ Features
+##  Features
 
 | Feature | Description |
 |---------|-------------|
@@ -22,7 +22,7 @@ Built with **React** · **Node.js / Express** · **Python FastAPI** · **MongoDB
 
 ---
 
-## 📐 Architecture
+##  Architecture
 
 ```
 ┌──────────────┐     REST     ┌──────────────┐     REST    ┌──────────────┐
@@ -39,7 +39,7 @@ Built with **React** · **Node.js / Express** · **Python FastAPI** · **MongoDB
 
 ---
 
-## 🚀 Quick Start (Local)
+##  Quick Start (Local)
 
 ### Prerequisites
 - **Node.js** ≥ 18
@@ -83,7 +83,7 @@ npm run dev
 
 ---
 
-## 🐳 Docker
+##  Docker
 
 ```bash
 docker-compose up --build
@@ -97,7 +97,7 @@ Services start on:
 
 ---
 
-## 🔎 API Reference
+##  API Reference
 
 ### `POST /api/search`
 Semantic search with ranked results.
@@ -134,7 +134,7 @@ Find documents similar to a given document.
 
 ---
 
-## 🔧 MongoDB Atlas Vector Search (Optional)
+##  MongoDB Atlas Vector Search (Optional)
 
 If using Atlas instead of local MongoDB:
 
@@ -158,7 +158,7 @@ If using Atlas instead of local MongoDB:
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 ├── ai-service/          Python FastAPI microservice
@@ -181,7 +181,7 @@ If using Atlas instead of local MongoDB:
 
 ---
 
-## 🎯 Demo Flow
+##  Demo Flow
 
 1. **Seed** → `node backend/seed.js` loads 150 documents with embeddings
 2. **Search** → Type "Find documents about climate change policies in Europe"
@@ -191,4 +191,4 @@ If using Atlas instead of local MongoDB:
 
 ---
 
-> Built for hackathon demonstration 🏆
+
